@@ -1,0 +1,447 @@
+/* ── Fonts ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Inter:wght@400;500;600&display=swap');
+
+/* ── Variables ──────────────────────────────────────────────── */
+:root {
+    --navy:      #1a2c4e;
+    --navy-dark: #111e36;
+    --gold:      #b8963e;
+    --gold-light:#f0e0a8;
+    --bg:        #f4f2ed;
+    --surface:   #ffffff;
+    --border:    #d5cfc4;
+    --text:      #1e1e1e;
+    --muted:     #6b6560;
+    --error:     #8b1a1a;
+    --error-bg:  #fdf0f0;
+    --row-alt:   #f7f5f0;
+    --link:      #1a4080;
+    --link-hover:#b8963e;
+    --radius:    6px;
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Base ───────────────────────────────────────────────────── */
+body {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+a:hover { color: var(--link-hover); text-decoration: underline; }
+
+h1, h2, h3, h4 {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+header {
+    background: var(--navy);
+    color: #fff;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,.35);
+    min-height: 64px;
+}
+
+header h1 {
+    font-size: 1.35rem;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    line-height: 1;
+}
+header h1 a { color: #fff; }
+header h1 a:hover { color: var(--gold-light); text-decoration: none; }
+
+
+/* ── Top nav ────────────────────────────────────────────────── */
+#top-bar {
+    display: flex;
+    gap: .25rem;
+}
+
+#top-bar a {
+    color: #c8d4e8;
+    font-size: .9rem;
+    font-weight: 500;
+    padding: .35rem .85rem;
+    border-radius: var(--radius);
+    transition: background .15s, color .15s;
+    letter-spacing: .02em;
+}
+#top-bar a:hover {
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    text-decoration: none;
+}
+#top-bar a.selected {
+    background: var(--gold);
+    color: #fff;
+}
+#top-bar { margin-left: auto; }
+
+#home-link {
+    color: #a0b0cc;
+    font-size: .85rem;
+}
+#home-link:hover { color: var(--gold-light); text-decoration: none; }
+
+/* ── Main content ───────────────────────────────────────────── */
+main {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 2rem 4rem;
+}
+
+main > a:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .85rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+}
+main > a:first-child::before { content: '←'; }
+main > a:first-child:hover { color: var(--link-hover); text-decoration: none; }
+
+main > h2 {
+    font-size: 1.75rem;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+    padding-bottom: .4rem;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+}
+
+main > h3 {
+    font-size: 1.25rem;
+    color: var(--navy);
+    margin: 1.75rem 0 .6rem;
+}
+
+/* ── Import / action link ───────────────────────────────────── */
+main > a[href*="add_"]::before,
+main > a[href*="import"]::before { content: ''; }
+
+main > a[href*="add_"] ,
+main > a[href*="import"] {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    padding: .45rem 1.1rem;
+    background: var(--navy);
+    color: #fff;
+    border-radius: var(--radius);
+    font-size: .875rem;
+    font-weight: 500;
+    letter-spacing: .02em;
+    transition: background .15s;
+}
+main > a[href*="add_"]:hover,
+main > a[href*="import"]:hover {
+    background: var(--navy-dark);
+    text-decoration: none;
+    color: #fff;
+}
+
+/* ── Filter bar ─────────────────────────────────────────────── */
+#filter-bar {
+    display: flex;
+    gap: .4rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+#filter-bar a {
+    padding: .3rem .85rem;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    font-size: .85rem;
+    color: var(--muted);
+    background: var(--surface);
+    transition: all .15s;
+}
+#filter-bar a:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+    text-decoration: none;
+}
+#filter-bar a.selected {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+}
+
+/* ── Tables ─────────────────────────────────────────────────── */
+table {
+    border-collapse: collapse;
+    background: var(--surface);
+    font-size: .875rem;
+    border-radius: var(--radius);
+    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    margin-bottom: 1.75rem;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    margin-bottom: 1.75rem;
+}
+.table-wrap table {
+    box-shadow: none;
+    border-radius: 0;
+    margin-bottom: 0;
+    min-width: 100%;
+    white-space: nowrap;
+}
+
+thead, tr:first-child th {
+    background: var(--navy);
+    color: #fff;
+}
+th {
+    padding: .65rem 1rem;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: .78rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+td {
+    padding: .6rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: var(--row-alt); }
+tr:hover td { background: #eef2f8; }
+
+tr.sem-header td {
+    background: #dde3ef;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: .78rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: .35rem 1rem;
+}
+
+/* action links inside table cells and view pages */
+.action-link,
+td a {
+    font-size: .8rem;
+    font-weight: 500;
+    white-space: nowrap;
+    padding: .2rem .55rem;
+    border-radius: 4px;
+    border: 1px solid currentColor;
+    transition: all .15s;
+}
+.action-link:hover,
+td a:hover { text-decoration: none; opacity: .8; }
+
+.action-link { display: block; width: fit-content; margin-bottom: 1.25rem; }
+
+/* ── Forms ──────────────────────────────────────────────────── */
+form { max-width: 680px; }
+
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    background: var(--surface);
+}
+
+legend {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--navy);
+    padding: 0 .5rem;
+}
+
+label {
+    display: block;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: .9rem;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    display: block;
+    width: 100%;
+    margin-top: .3rem;
+    padding: .5rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'Inter', sans-serif;
+    font-size: .875rem;
+    background: #fafaf8;
+    color: var(--text);
+    transition: border-color .15s, box-shadow .15s;
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(26,44,78,.12);
+    background: #fff;
+}
+
+/* radio labels inline */
+label > label {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    margin-right: 1.1rem;
+    margin-bottom: 0;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+button[type="submit"],
+button[type="button"] {
+    padding: .5rem 1.4rem;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Inter', sans-serif;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s;
+}
+button[type="submit"]:hover,
+button[type="button"]:hover { background: var(--navy-dark); }
+
+/* delete button */
+form button[type="submit"]:only-child {
+    background: transparent;
+    color: var(--error);
+    border: 1px solid var(--error);
+    padding: .2rem .6rem;
+    font-weight: 500;
+    font-size: .8rem;
+}
+form button[type="submit"]:only-child:hover {
+    background: var(--error);
+    color: #fff;
+}
+
+/* ── Detail view divs ───────────────────────────────────────── */
+main > div {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+main > div h3 {
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: .85rem;
+    padding-bottom: .4rem;
+    border-bottom: 1px solid var(--border);
+}
+main > div > div {
+    display: flex;
+    gap: .5rem;
+    padding: .3rem 0;
+    border-bottom: 1px solid #f0ede8;
+    font-size: .9rem;
+}
+main > div > div:last-child { border-bottom: none; }
+main > div > div strong {
+    min-width: 200px;
+    color: var(--muted);
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+/* ── Error messages ─────────────────────────────────────────── */
+p:has(> strong:first-child) {
+    background: var(--error-bg);
+    border-left: 4px solid var(--error);
+    color: var(--error);
+    padding: .7rem 1rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin-bottom: 1.1rem;
+    font-size: .9rem;
+}
+
+/* ── Index / landing page ───────────────────────────────────── */
+body:has(> h1) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100vh;
+    gap: .75rem;
+}
+body > h1 {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 2.5rem;
+    color: var(--navy);
+}
+body > p {
+    color: var(--muted);
+    max-width: 480px;
+}
+body > h2 {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 1.3rem;
+    color: var(--navy);
+    margin-top: .5rem;
+}
+body > nav {
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+body > nav a {
+    display: inline-block;
+    padding: .5rem 1.4rem;
+    background: var(--navy);
+    color: #fff;
+    border-radius: var(--radius);
+    font-weight: 500;
+    transition: background .15s;
+}
+body > nav a:hover {
+    background: var(--navy-dark);
+    text-decoration: none;
+}
+
+/* ── Hidden type fields (JS controlled) ─────────────────────── */
+.type-fields { display: none; }
